@@ -7,13 +7,11 @@ class App extends Component {
 
         this.state = {
             renderBall: false,
-            posi : 0,
-            ballPosition: { left: "0px" }
+            posi : 0
         };
 
-        this.renderChoice = this.renderBallOrButton.bind(this);
         this.buttonClickHandler = this.buttonClickHandler.bind(this);
-        this.handlekeyDown = this.handleKeyDown.bind(this);
+        this.handleKeyDown = this.handleKeyDown.bind(this);
     };
 
     buttonClickHandler() {
@@ -22,31 +20,14 @@ class App extends Component {
         });
    
    }
-    renderBallOrButton() {
-		if (this.state.renderBall) {
-		    return (
-            <div className="ball" 
-                style={this.state.ballPosition}>
-                </div>
-            );
-		} else {
-		    return (
-                <button className="start" 
-                onClick={this.buttonClickHandler}>
-                    Start
-                </button>
-            );
-		}
-    }
 
     handleKeyDown(event) {
-        if (event.keyCode === 39) {
-            this.setState((prevState) => ({
-                posi: prevState.posi + 5,
-                ballPosition: {
-                    left: `${prevState.posi + 5}px`
-                }
-            }));
+        if (event.keyCode === 39 || event.key === "ArrowRight") {
+            if(this.state.renderBall){
+                this.setState((prevState) => ({
+                    posi: prevState.posi + 5
+                }));
+            }
         }
     }
 
@@ -59,11 +40,32 @@ class App extends Component {
         document.removeEventListener("keydown", this.handleKeyDown);
     }
     
+renderChoice() {
+        if (this.state.renderBall) {
+            return (
+                <div
+                    className="ball"
+                    style={{
+                        left: `${this.state.posi}px`
+                    }}
+                ></div>
+            );
+        }
+
+        return (
+            <button
+                className="start"
+                onClick={this.buttonClickHandler}
+            >
+                Start
+            </button>
+        );
+    }
 
     render() {
         return (
             <div className="playground">
-                {this.renderBallOrButton()}
+                {this.renderChoice()}
             </div>
         );
     }
